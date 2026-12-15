@@ -134,6 +134,8 @@ h2{font-size:13px;letter-spacing:.1em;color:var(--muted);margin:0 0 8px;font-wei
 .tl .body{min-width:0}
 .tl .ti{font-weight:700}
 .tl .go{font-size:13px;color:var(--accent);margin-top:3px}
+.bkc{display:block;width:fit-content;max-width:100%;margin-top:6px;padding:4px 10px;border-radius:8px;background:var(--amber);color:var(--board);font-size:13px;font-weight:700;line-height:1.5}
+.board .bkc{align-self:flex-start;margin-top:0}
 .tl .mini{font-size:13px;color:var(--muted);margin-top:2px}
 .tl li.cur .tm{color:var(--amber)}
 .tl li.cur .ti::before{content:"● ";color:var(--amber)}
@@ -213,7 +215,7 @@ summary{cursor:pointer;font-weight:600;color:var(--muted)}
     <div class="legend">
       <span><i style="background:var(--train)"></i>火車</span>
       <span><i style="background:var(--mtn)"></i>登山火車・船・纜車</span>
-      <span><i style="background:var(--bus)"></i>遊覽車</span>
+      <span><i style="background:var(--bus)"></i>巴士</span>
       <span><i class="dash"></i>飛機</span>
       <span><i class="sq"></i>住宿</span>
     </div>
@@ -245,19 +247,19 @@ const TRIP=[
  {t:"19:30",title:"前往桃園機場",q:"Taoyuan International Airport Terminal",note:"國際線建議起飛前 3 小時到。",go:{mode:"機場捷運",line:"直達車",dur:"約 40 分",from:"台北車站",to:"Taoyuan International Airport"}},
  {t:"23:00",title:"起飛前往法蘭克福 ✈",note:"實際時間依機票。上機後把手錶調成歐洲時間（台灣 −7 小時）。"}]},
 {d:"2026-12-19",w:"六",tz:EU,city:"法蘭克福 · 馬堡",title:"抵達法蘭克福，馬堡散步",items:[
- {t:"07:30",title:"抵達法蘭克福機場 FRA",q:"Frankfurt Airport",note:"入境、領行李。先裝好 DB Navigator app 買火車票。"},
+ {t:"07:30",title:"抵達法蘭克福機場 FRA",bk:"07:30 抵達｜航班號待補",q:"Frankfurt Airport",note:"入境、領行李。先裝好 DB Navigator app 買火車票。"},
  {t:"09:00",title:"前往馬堡",q:"Marburg (Lahn) Bahnhof",go:{mode:"火車",line:"S8/S9 → RE",dur:"約 1 小時 30 分",from:"Frankfurt Flughafen",to:"Marburg (Lahn) Bahnhof",tips:"機場站搭 S-Bahn 到 Frankfurt Hbf（約 12 分），再轉 RE/RB 到 Marburg（約 1 小時）。",rail:"de"}},
  {t:"10:40",title:"伊莉莎白教堂 Elisabethkirche",q:"Elisabethkirche Marburg",go:{mode:"步行",dur:"約 8 分",from:"Marburg Bahnhof",to:"Elisabethkirche Marburg",walk:1}},
  {t:"11:30",title:"上城 Oberstadt 逛街＋午餐",q:"Marktplatz Marburg",note:"石板坡道多，穿好走的鞋。",go:{mode:"步行",dur:"約 12 分（上坡）",from:"Elisabethkirche",to:"Marktplatz Marburg",walk:1}},
  {t:"13:30",title:"馬堡城堡 Landgrafenschloss",q:"Landgrafenschloss Marburg",note:"城堡在山頂，可俯瞰全城。",go:{mode:"步行",dur:"約 15 分（上坡）",from:"Marktplatz",to:"Landgrafenschloss Marburg",walk:1}},
  {t:"15:30",title:"回法蘭克福休息",q:"Frankfurt (Main) Hauptbahnhof",note:"第一天有時差，早點休息。住宿待補。",go:{mode:"火車",line:"RE / RB",dur:"約 1 小時",from:"Marburg (Lahn)",to:"Frankfurt (Main) Hauptbahnhof",rail:"de"}}]},
-{d:"2026-12-20",w:"日",tz:EU,city:"法蘭克福 → 紐倫堡",title:"法蘭克福走走，晚上到紐倫堡",items:[
+{d:"2026-12-20",w:"日",tz:EU,city:"法蘭克福 → 紐倫堡",title:"法蘭克福走走，傍晚搭區域火車到紐倫堡",items:[
  {t:"09:30",title:"羅馬廣場 Römerberg＋聖誕市集",q:"Römerberg Frankfurt",note:"德國週日多數商店不開，市集和餐廳照常。",go:{mode:"地鐵",line:"U4 / U5",dur:"約 10 分",from:"Frankfurt Hbf",to:"Römerberg Frankfurt"}},
  {t:"11:00",title:"法蘭克福大教堂 Kaiserdom",q:"Frankfurter Dom",go:{mode:"步行",dur:"約 3 分",from:"Römerberg",to:"Frankfurter Dom",walk:1}},
  {t:"12:00",title:"鐵橋看美茵河＋薩克森豪森午餐",q:"Eiserner Steg Frankfurt",note:"過橋到 Sachsenhausen 可以喝當地蘋果酒 Apfelwein。",go:{mode:"步行",dur:"約 6 分",from:"Frankfurter Dom",to:"Eiserner Steg Frankfurt",walk:1}},
- {t:"14:30",title:"美茵塔觀景台 Main Tower",q:"Main Tower Frankfurt",note:"冬季開放時間較短，出發前查官網。",go:{mode:"步行",dur:"約 15 分",from:"Eiserner Steg",to:"Main Tower Frankfurt",walk:1}},
- {t:"17:30",title:"搭 ICE 前往紐倫堡",q:"Frankfurt (Main) Hauptbahnhof",note:"記得先回住宿拿行李。",go:{mode:"火車",line:"ICE",dur:"約 2 小時 10 分",from:"Frankfurt (Main) Hbf",to:"Nürnberg Hauptbahnhof",rail:"de"}},
- {t:"20:00",title:"抵達紐倫堡，入住",q:"Nürnberg Hauptbahnhof"}]},
+ {t:"14:00",title:"美茵塔觀景台 Main Tower",q:"Main Tower Frankfurt",note:"冬季開放時間較短，出發前查官網。",go:{mode:"步行",dur:"約 15 分",from:"Eiserner Steg",to:"Main Tower Frankfurt",walk:1}},
+ {t:"15:30",title:"拿行李，搭區域火車前往紐倫堡（月票）",q:"Frankfurt (Main) Hauptbahnhof",warn:"只能搭 RE / RB，不要上 ICE。在 Würzburg 轉車。",go:{mode:"區域火車",line:"RE → Würzburg 轉車 → RE",dur:"約 3.5–4 小時",from:"Frankfurt (Main) Hbf",to:"Nürnberg Hauptbahnhof",rail:"de"}},
+ {t:"19:30",title:"抵達紐倫堡，入住",q:"Nürnberg Hauptbahnhof"}]},
 {d:"2026-12-21",w:"一",tz:EU,city:"紐倫堡",title:"紐倫堡整天",items:[
  {t:"09:30",title:"皇帝堡 Kaiserburg",q:"Kaiserburg Nürnberg",note:"老城最高點，城牆視野很好。",go:{mode:"步行",dur:"約 25 分",from:"Nürnberg Hbf",to:"Kaiserburg Nürnberg",walk:1}},
  {t:"11:30",title:"杜勒故居 Albrecht-Dürer-Haus",q:"Albrecht-Dürer-Haus Nürnberg",go:{mode:"步行",dur:"約 3 分",from:"Kaiserburg",to:"Albrecht-Dürer-Haus",walk:1}},
@@ -266,42 +268,45 @@ const TRIP=[
  {t:"16:00",title:"手工藝人庭院 Handwerkerhof",q:"Handwerkerhof Nürnberg",go:{mode:"步行",dur:"約 8 分",from:"St. Lorenz",to:"Handwerkerhof Nürnberg",walk:1}},
  {t:"17:30",title:"回市集看夜景、喝熱紅酒",q:"Hauptmarkt Nürnberg",go:{mode:"步行",dur:"約 10 分",from:"Handwerkerhof",to:"Hauptmarkt Nürnberg",walk:1}}]},
 {d:"2026-12-22",w:"二",tz:EU,city:"紐倫堡 → 慕尼黑",title:"前往慕尼黑，慕尼黑整天",items:[
- {t:"08:30",title:"搭 ICE 前往慕尼黑",q:"Nürnberg Hauptbahnhof",go:{mode:"火車",line:"ICE",dur:"約 1 小時 10 分",from:"Nürnberg Hbf",to:"München Hauptbahnhof",rail:"de"}},
- {t:"10:00",title:"寄放行李 / 入住",q:"München Hauptbahnhof",note:"住宿待補。"},
+ {t:"08:30",title:"搭 RE 前往慕尼黑（月票）",q:"Nürnberg Hauptbahnhof",warn:"只能搭 RE / RB，不要上 ICE。",go:{mode:"區域火車",line:"RE",dur:"約 1 小時 40 分",from:"Nürnberg Hbf",to:"München Hauptbahnhof",rail:"de"}},
+ {t:"10:15",title:"寄放行李 / 入住",q:"München Hauptbahnhof",note:"住宿待補。"},
  {t:"11:00",title:"瑪利亞廣場 Marienplatz・新市政廳",q:"Marienplatz München",note:"新市政廳鐘琴 11:00 / 12:00 有表演。",go:{mode:"S-Bahn",line:"任一 S 線",dur:"約 5 分",from:"München Hbf",to:"Marienplatz München"}},
  {t:"12:00",title:"穀物市場 Viktualienmarkt 午餐",q:"Viktualienmarkt München",go:{mode:"步行",dur:"約 3 分",from:"Marienplatz",to:"Viktualienmarkt München",walk:1}},
  {t:"14:00",title:"聖母教堂 Frauenkirche",q:"Frauenkirche München",go:{mode:"步行",dur:"約 6 分",from:"Viktualienmarkt",to:"Frauenkirche München",walk:1}},
  {t:"15:30",title:"王宮 Residenz・音樂廳廣場",q:"Odeonsplatz München",go:{mode:"步行",dur:"約 8 分",from:"Frauenkirche",to:"Odeonsplatz München",walk:1}},
  {t:"18:00",title:"皇家啤酒屋 Hofbräuhaus 晚餐",q:"Hofbräuhaus München",go:{mode:"步行",dur:"約 10 分",from:"Odeonsplatz",to:"Hofbräuhaus München",walk:1}}]},
 {d:"2026-12-23",w:"三",tz:EU,city:"新天鵝堡",title:"新天鵝堡一日遊（旅行團）",items:[
- {t:"07:30",title:"旅行團集合",q:"München Hauptbahnhof",note:"集合點以旅行團通知為準，前一晚再確認一次。"},
- {t:"08:00",title:"搭遊覽車前往富森",go:{mode:"遊覽車",line:"旅行團",dur:"約 2 小時",from:"München",to:"Schloss Neuschwanstein"}},
+ {t:"07:20",title:"前往慕尼黑中央巴士站 ZOB",q:"Munich Central Bus Station ZOB, Arnulfstraße 21, 80335 München",go:{mode:"S-Bahn（Hackerbrücke 站）/ 步行",dur:"依住宿位置",from:"住宿",to:"Munich Central Bus Station ZOB, Arnulfstraße 21, 80335 München"}},
+ {t:"07:50",title:"ZOB 8 號站台報到",q:"Munich Central Bus Station ZOB, Arnulfstraße 21, 80335 München",warn:"出發前 20 分鐘要到，遲到或未出席不退款。"},
+ {t:"08:10",title:"旅行團出發前往新天鵝堡",bk:"Klook 新天鵝堡一日遊｜08:10 ZOB 8 號站台出發",go:{mode:"遊覽車",line:"旅行團",dur:"約 2 小時",from:"München ZOB",to:"Schloss Neuschwanstein"}},
  {t:"10:30",title:"新天鵝堡 Neuschwanstein",q:"Schloss Neuschwanstein",note:"內部依預約時段入場。瑪麗安橋 Marienbrücke 冬季常因結冰封閉。"},
  {t:"14:00",title:"依團體行程（高天鵝堡 / 阿爾卑湖）",q:"Hohenschwangau"},
- {t:"16:30",title:"回慕尼黑",go:{mode:"遊覽車",line:"旅行團",dur:"約 2 小時",from:"Füssen",to:"München Hauptbahnhof"}}]},
-{d:"2026-12-24",w:"四",tz:EU,city:"慕尼黑 → 琉森",title:"琉森：湖畔古城的平安夜",stay:H.bar,warn:"12/24 傍晚起商店與多數餐廳打烊，今晚的聖誕大餐務必提前訂位！",items:[
- {t:"07:30",title:"前往瑞士琉森",q:"München Hauptbahnhof",note:"若改搭飛機到蘇黎世機場 ZRH：機場搭 IR 直達 Luzern 約 1 小時 2 分。",go:{mode:"火車",line:"ECE → IR",dur:"約 4 小時 20 分",from:"München Hbf",to:"Luzern Bahnhof",tips:"EuroCity Express 到 Zürich HB（約 3 小時 30 分），轉 IR/IC 到 Luzern（約 45 分）。",rail:"ch"}},
- {t:"12:30",title:"Barabas 飯店寄放行李",q:H.bar.q,note:"舊監獄改建的飯店，在老城北側。",go:{mode:"步行",dur:"約 12 分",from:"Luzern Bahnhof",to:H.bar.q,walk:1}},
- {t:"13:00",title:"卡貝爾橋 Kapellbrücke",q:"Kapellbrücke Luzern",go:{mode:"步行",dur:"約 8 分",from:"Barabas Hotel",to:"Kapellbrücke Luzern",walk:1}},
- {t:"14:00",title:"垂死獅子像 Löwendenkmal",q:"Löwendenkmal Luzern",go:{mode:"步行",dur:"約 15 分",from:"Kapellbrücke",to:"Löwendenkmal Luzern",walk:1}},
- {t:"14:45",title:"穆塞格城牆 Museggmauer",q:"Museggmauer Luzern",note:"城塔通常只在 4–11 月開放，冬天以外觀為主。",go:{mode:"步行",dur:"約 10 分",from:"Löwendenkmal",to:"Museggmauer Luzern",walk:1}},
- {t:"15:45",title:"斯普洛耶橋 Spreuerbrücke",q:"Spreuerbrücke Luzern",go:{mode:"步行",dur:"約 10 分",from:"Museggmauer",to:"Spreuerbrücke Luzern",walk:1}},
+ {t:"18:30",title:"回到慕尼黑中央火車站",q:"München Hauptbahnhof",bk:"旅行團回程｜約 18:30 抵達中央火車站"}]},
+{d:"2026-12-24",w:"四",tz:EU,city:"慕尼黑 → 琉森",title:"琉森：湖畔古城的平安夜",stay:H.bar,warn:"12/24 傍晚起商店與多數餐廳打烊，晚餐下午就要先買好！",items:[
+ {t:"08:15",title:"到慕尼黑中央車站（S-Bahn / 地鐵可用德國月票）",q:"München Hauptbahnhof"},
+ {t:"08:52",title:"火車前往琉森（蘇黎世轉車）",q:"München Hauptbahnhof",bk:"ECE 196 → IR 2869｜08:52 → 13:25",warn:"蘇黎世轉車只有約 7 分鐘，快到站時先拿好行李到車門邊。",go:{mode:"火車",line:"ECE 196 → IR 2869",dur:"4 小時 33 分",from:"München Hbf",to:"Luzern Bahnhof",rail:"ch"}},
+ {t:"13:25",title:"抵達琉森，車站超市先買晚餐，再到飯店寄放行李",q:H.bar.q,go:{mode:"步行",dur:"約 12 分",from:"Luzern Bahnhof",to:H.bar.q,walk:1}},
+ {t:"14:15",title:"卡貝爾橋 Kapellbrücke",q:"Kapellbrücke Luzern",go:{mode:"步行",dur:"約 8 分",from:"Barabas Hotel",to:"Kapellbrücke Luzern",walk:1}},
+ {t:"15:00",title:"垂死獅子像 Löwendenkmal",q:"Löwendenkmal Luzern",go:{mode:"步行",dur:"約 15 分",from:"Kapellbrücke",to:"Löwendenkmal Luzern",walk:1}},
+ {t:"15:30",title:"穆塞格城牆 Museggmauer",q:"Museggmauer Luzern",go:{mode:"步行",dur:"約 10 分",from:"Löwendenkmal",to:"Museggmauer Luzern",walk:1}},
+ {t:"16:15",title:"斯普洛耶橋 Spreuerbrücke",q:"Spreuerbrücke Luzern",go:{mode:"步行",dur:"約 10 分",from:"Museggmauer",to:"Spreuerbrücke Luzern",walk:1}},
  {t:"17:00",title:"聖萊奧德伽爾教堂聽聖誕鐘聲",q:"Hofkirche St. Leodegar Luzern",go:{mode:"步行",dur:"約 15 分",from:"Spreuerbrücke",to:"Hofkirche St. Leodegar Luzern",walk:1}},
- {t:"19:00",title:"聖誕大餐（已預訂的餐廳）",note:"餐廳地址待補。"},
- {t:"21:30",title:"回飯店",q:H.bar.q,go:{mode:"步行",dur:"老城內約 5–15 分",from:"餐廳",to:H.bar.q,walk:1}}]},
+ {t:"18:00",title:"回飯店吃晚餐",q:H.bar.q,go:{mode:"步行",dur:"約 10 分",from:"Hofkirche",to:H.bar.q,walk:1}}]},
 {d:"2026-12-25",w:"五",tz:EU,city:"琉森 · 瑞吉山",title:"冬日聖誕節與瑞吉山",stay:H.bar,items:[
  {t:"09:00",title:"碼頭搭船到威茲瑙 Vitznau",q:"Luzern Bahnhofquai",note:"冬季船班很少，前一天在 SBB app 查好班次；沒船就改搭火車到 Arth-Goldau 上山。",go:{mode:"船",line:"SGV 遊湖船",dur:"約 1 小時",from:"Luzern Bahnhofquai",to:"Vitznau",rail:"ch"}},
  {t:"10:15",title:"齒軌火車上瑞吉山頂",q:"Rigi Kulm",go:{mode:"登山火車",line:"Vitznau–Rigi-Bahn",dur:"約 35 分",from:"Vitznau",to:"Rigi Kulm",rail:"ch"}},
  {t:"11:00",title:"瑞吉山頂 Rigi Kulm＋午餐",q:"Rigi Kulm",note:"上山前看即時影像確認視野。",link:{href:"https://www.rigi.ch",label:"瑞吉山官網（即時影像）"}},
  {t:"14:30",title:"下山回琉森",q:"Luzern Bahnhof",go:{mode:"登山火車 + 火車",line:"Arth-Rigi-Bahn → IR",dur:"約 1 小時 15 分",from:"Rigi Kulm",to:"Luzern Bahnhof",tips:"往 Arth-Goldau 下山（約 40 分），再轉火車回琉森（約 30 分）。",rail:"ch"}},
  {t:"17:00",title:"琉森湖畔散步",q:"Seebrücke Luzern",note:"聖誕節當天多數店家休息。"},
- {t:"19:00",title:"回飯店",q:H.bar.q,go:{mode:"步行",dur:"約 12 分",from:"Seebrücke",to:H.bar.q,walk:1}}]},
+ {t:"19:30",title:"晚餐：Restaurant Fritschi",q:"Restaurant Fritschi, Sternenplatz 5, 6004 Luzern",bk:"Restaurant Fritschi｜19:30・2 人",go:{mode:"步行",dur:"約 5 分",from:"Seebrücke",to:"Restaurant Fritschi, Sternenplatz 5, 6004 Luzern",walk:1}},
+ {t:"21:30",title:"回飯店",q:H.bar.q,go:{mode:"步行",dur:"約 10 分",from:"Fritschi",to:H.bar.q,walk:1}}]},
 {d:"2026-12-26",w:"六",tz:EU,city:"琉森 → 少女峰 → 伯恩",title:"挑戰歐洲之巔少女峰，晚上住伯恩",stay:H.evi,items:[
  {t:"07:30",title:"退房，走到琉森車站",q:"Luzern Bahnhof",go:{mode:"步行",dur:"約 12 分",from:"Barabas Hotel",to:"Luzern Bahnhof",walk:1}},
  {t:"08:00",title:"景觀列車前往茵特拉根",q:"Luzern Bahnhof",go:{mode:"火車",line:"Luzern–Interlaken Express",dur:"約 1 小時 50 分",from:"Luzern",to:"Interlaken Ost",rail:"ch"}},
  {t:"10:00",title:"Interlaken Ost 置物櫃寄放行李",q:"Interlaken Ost",note:"今晚住伯恩，行李先放車站置物櫃，下山再拿。"},
  {t:"10:15",title:"上山：艾格快線＋少女峰鐵道",q:"Jungfraujoch",go:{mode:"火車 + 纜車",line:"BOB → Eiger Express → JB",dur:"約 1 小時 30 分",from:"Interlaken Ost",to:"Jungfraujoch",tips:"火車到 Grindelwald Terminal，轉艾格快線纜車到 Eigergletscher，再換齒軌火車登頂。",rail:"ch"}},
  {t:"11:45",title:"少女峰車站：冰宮、斯芬克斯觀景台",q:"Sphinx Observatory Jungfraujoch",note:"海拔 3,454 m，動作放慢、多喝水，穿足保暖。"},
+ {t:"13:00",title:"午餐：山頂吃辛拉麵（自備）🍜",q:"Jungfraujoch",warn:"海拔高，水約 88°C 就滾，麵要多泡 1–2 分鐘。"},
  {t:"15:00",title:"下山回茵特拉根",q:"Interlaken Ost",note:"冬季末班車較早，先看好時間。",go:{mode:"火車 + 纜車",line:"JB → Eiger Express → BOB",dur:"約 1 小時 30 分",from:"Jungfraujoch",to:"Interlaken Ost",rail:"ch"}},
  {t:"16:45",title:"拿行李，火車前往伯恩",q:"Interlaken Ost",go:{mode:"火車",line:"IC",dur:"約 55 分",from:"Interlaken Ost",to:"Bern Bahnhof",rail:"ch"}},
  {t:"17:45",title:"到 Evi's Home 入住",q:H.evi.q,note:"飯店在伯恩車站北邊的 Breitenrain 區。",go:{mode:"電車",line:"Tram 9",dur:"約 15 分（含步行）",from:"Bern Bahnhof",to:H.evi.q}}]},
@@ -321,13 +326,18 @@ const TRIP=[
  {t:"15:30",title:"小威尼斯 Petite Venise",q:"Petite Venise Colmar",go:{mode:"公車 / 計程車",dur:"約 15 分",from:"B&B Hotel Colmar",to:"Petite Venise Colmar"}},
  {t:"16:30",title:"老城、人頭屋、聖誕市集",q:"Maison des Têtes Colmar",note:"史特拉斯堡（火車 33 分）時間不夠就改天，這天以科爾馬為主。",go:{mode:"步行",dur:"約 10 分",from:"Petite Venise",to:"Maison des Têtes Colmar",walk:1}},
  {t:"19:30",title:"回飯店",q:H.col.q,go:{mode:"公車 / 計程車",dur:"約 10–15 分",from:"Colmar 老城",to:H.col.q}}]},
-{d:"2026-12-29",w:"二",tz:EU,city:"科爾馬 → 迪士尼",title:"前往巴黎迪士尼",stay:H.bb,items:[
- {t:"08:45",title:"退房，前往科爾馬車站",q:"Gare de Colmar",go:{mode:"公車 / 計程車",dur:"約 10–15 分",from:"B&B Hotel Colmar",to:"Gare de Colmar"}},
- {t:"09:30",title:"火車前往迪士尼 Marne-la-Vallée",q:"Gare de Colmar",go:{mode:"火車",line:"TER → TGV",dur:"約 3 小時 36 分",from:"Gare de Colmar",to:"Gare de Marne-la-Vallée Chessy",tips:"Colmar 搭 TER 到 Strasbourg，轉 TGV 直達 Marne-la-Vallée–Chessy（迪士尼站），不用進巴黎市區。",rail:"fr"}},
- {t:"13:15",title:"到 B&B Hotel 入住",q:H.bb.q,note:"飯店在 Serris，離迪士尼約 3 公里。",go:{mode:"公車 / 計程車",dur:"公車約 20 分（20–30 分一班），計程車約 10 分",from:"Marne-la-Vallée Chessy",to:H.bb.q}},
- {t:"15:30",title:"（可選）打折村 La Vallée Village",q:"La Vallée Village",go:{mode:"公車 / 計程車",dur:"約 15 分",from:"B&B Hotel",to:"La Vallée Village"}},
- {t:"18:30",title:"迪士尼村 Disney Village 晚餐",q:"Disney Village",note:"不用門票，餐廳和商店開到晚上。",go:{mode:"公車 / 計程車",dur:"約 15 分",from:"La Vallée Village",to:"Disney Village"}},
- {t:"21:00",title:"回飯店",q:H.bb.q,note:"晚上公車班次少，可叫 Uber / 計程車。",go:{mode:"公車 / 計程車",dur:"約 10–20 分",from:"Disney Village",to:H.bb.q}}]},
+{d:"2026-12-29",w:"二",tz:EU,city:"科爾馬 → 史特拉斯堡 → 迪士尼",title:"史特拉斯堡，晚上搭巴士到迪士尼",stay:H.bb,items:[
+ {t:"08:00",title:"退房，前往科爾馬車站",q:"Gare de Colmar",go:{mode:"公車 / 計程車",dur:"約 10–15 分",from:"B&B Hotel Colmar",to:"Gare de Colmar"}},
+ {t:"08:30",title:"火車前往史特拉斯堡",q:"Gare de Colmar",go:{mode:"火車",line:"TER",dur:"約 33 分",from:"Gare de Colmar",to:"Gare de Strasbourg",rail:"fr"}},
+ {t:"09:15",title:"寄放行李（車站附近寄放店）",q:"Gare de Strasbourg"},
+ {t:"09:45",title:"史特拉斯堡聖母大教堂",q:"Cathédrale Notre-Dame de Strasbourg",go:{mode:"步行",dur:"約 20 分",from:"Gare de Strasbourg",to:"Cathédrale Notre-Dame de Strasbourg",walk:1}},
+ {t:"11:00",title:"小法國區 Petite France",q:"Petite France Strasbourg",go:{mode:"步行",dur:"約 12 分",from:"Cathédrale",to:"Petite France Strasbourg",walk:1}},
+ {t:"12:00",title:"午餐：火焰薄餅・阿爾薩斯酸菜",q:"Petite France Strasbourg"},
+ {t:"13:15",title:"克萊貝爾廣場・古騰堡廣場逛街、喝咖啡",q:"Place Kléber Strasbourg",go:{mode:"步行",dur:"約 10 分",from:"Petite France",to:"Place Kléber Strasbourg",walk:1}},
+ {t:"14:30",title:"拿行李，前往巴士上車點",warn:"巴士站不一定在火車站，出發前看車票上的上車地點。"},
+ {t:"15:25",title:"長途巴士前往迪士尼（20:45 抵達）",bk:"長途巴士直達｜15:25 → 20:45",go:{mode:"巴士",line:"直達",dur:"5 小時 20 分",from:"Strasbourg",to:"Gare de Marne-la-Vallée Chessy"}},
+ {t:"20:45",title:"迪士尼村 Disney Village 晚餐",q:"Disney Village",go:{mode:"步行",dur:"約 5 分",from:"Marne-la-Vallée Chessy",to:"Disney Village",walk:1}},
+ {t:"22:00",title:"搭計程車到 B&B Hotel 入住",q:H.bb.q,go:{mode:"計程車",dur:"約 10 分",from:"Disney Village",to:H.bb.q}}]},
 {d:"2026-12-30",w:"三",tz:EU,city:"巴黎迪士尼",title:"巴黎迪士尼",stay:H.bb,items:[
  {t:"08:15",title:"搭公車去迪士尼",q:H.bb.q,go:{mode:"公車",dur:"約 20 分（20–30 分一班）",from:"B&B Hotel",to:"Disneyland Park Paris",tips:"飯店附近的公車站可直達迪士尼，先查好班次；趕時間就叫計程車（約 10 分）。"}},
  {t:"09:30",title:"入園",q:"Disneyland Park Paris"},
@@ -351,8 +361,8 @@ const TRIP=[
 {d:"2027-01-03",w:"日",tz:EU,city:"巴黎 → 法蘭克福 → 台北",title:"回程",items:[
  {t:"04:45",title:"Hotel Chevallier 退房，出發去機場",q:"Paris Charles de Gaulle Airport",note:"出發機場待確認。這個時間大眾運輸很少，建議前一天請飯店幫忙預約計程車。",go:{mode:"計程車",dur:"約 35–45 分",from:"Hotel Chevallier",to:"Paris Charles de Gaulle Airport"}},
  {t:"05:30",title:"機場報到"},
- {t:"07:30",title:"巴黎 → 法蘭克福 ✈（08:50 抵達）",note:"小涂、小傑同班。"},
- {t:"11:00",title:"小傑轉機：法蘭克福 → 台北 ✈",note:"隔天 01/04 06:20 抵達台北。"}]},
+ {t:"07:30",title:"巴黎 → 法蘭克福 ✈（08:50 抵達）",bk:"07:30 → 08:50｜航班號待補",note:"小涂、小傑同班。"},
+ {t:"11:00",title:"小傑轉機：法蘭克福 → 台北 ✈",bk:"11:00 → 1/4 06:20｜航班號待補",note:"隔天 01/04 06:20 抵達台北。"}]},
 {d:"2027-01-04",w:"一",tz:TW,city:"台北",title:"回到台北",items:[
  {t:"06:20",title:"抵達桃園機場 🎉"}]}
 ];
@@ -420,7 +430,7 @@ function render(){
   const nc=$("nowCard");
   if(cur){
     const it=cur.it;
-    nc.innerHTML=`<div class="t">${it.t} 起</div><h3>${esc(it.title)}</h3>${it.warn?`<div class="warn">⚠ ${esc(it.warn)}</div>`:""}
+    nc.innerHTML=`<div class="t">${it.t} 起</div><h3>${esc(it.title)}</h3>${it.bk?`<div class="bkc">🎫 已訂票・${esc(it.bk)}</div>`:""}${it.warn?`<div class="warn">⚠ ${esc(it.warn)}</div>`:""}
       <div class="btns">${it.q?`<a class="btn ghost" target="_blank" rel="noopener" href="${mapsUrl(it.q,0)}">在地圖上看</a>`:""}${it.link?`<a class="btn ghost" target="_blank" rel="noopener" href="${it.link.href}">${esc(it.link.label)}</a>`:""}</div>`;
     $("nowSec").hidden=false;
   }else if(loc){
@@ -436,6 +446,7 @@ function render(){
       html+=`<div class="route">${g.line?`<span class="line">${esc(g.line)}</span>`:""}<span>${esc(g.mode)}</span></div>
       <div class="route"><span>${esc(g.from)}</span><span class="arr">→</span><span>${esc(g.to.split(",")[0])}</span></div>`;
     }
+    if(it.bk) html+=`<div class="bkc">🎫 已訂票・${esc(it.bk)}</div>`;
     if(it.warn) html+=`<div class="warn">⚠ ${esc(it.warn)}</div>`;
     const dest=g?g.to:it.q;
     html+=`<div class="btns">${dest?`<a class="btn" target="_blank" rel="noopener" href="${mapsUrl(dest,g&&g.walk)}">從我目前位置導航</a>`:""}${g&&g.rail?`<a class="btn ghost" target="_blank" rel="noopener" href="${RAIL[g.rail][0]}">${RAIL[g.rail][1]}</a>`:""}</div>`;
@@ -465,7 +476,7 @@ function renderDays(loc,cur){
     const cls=isToday?(k===ci?"cur":k<ci?"past":""):"";
     const g=it.go, dest=g?g.to:it.q;
     return `<li class="${cls}"><span class="tm">${it.t}</span><div class="body"><div class="ti">${esc(it.title)}</div>
-      ${g?`<div class="go">${esc(g.mode)}${g.line?"・"+esc(g.line):""}・${esc(g.dur)}</div>`:""}
+      ${g?`<div class="go">${esc(g.mode)}${g.line?"・"+esc(g.line):""}・${esc(g.dur)}</div>`:""}${it.bk?`<div class="bkc">🎫 已訂票・${esc(it.bk)}</div>`:""}
       ${it.warn?`<div class="warn">⚠ ${esc(it.warn)}</div>`:""}
       ${dest?`<a target="_blank" rel="noopener" href="${mapsUrl(dest,g&&g.walk)}">導航 →</a>`:""}</div></li>`}).join("");
 }
@@ -498,18 +509,18 @@ const CITY={
 };
 const LEGS=[
  {d:"12/19",a:"FRA",b:"MAR",m:"train",mode:"S-Bahn → RE",dur:"約 1 小時 30 分",note:"從法蘭克福機場出發；晚上回法蘭克福約 1 小時。",rail:"de",from:"Frankfurt Flughafen Fernbahnhof"},
- {d:"12/20",a:"FRA",b:"NUE",m:"train",mode:"ICE",dur:"約 2 小時 10 分",rail:"de"},
- {d:"12/22",a:"NUE",b:"MUC",m:"train",mode:"ICE",dur:"約 1 小時 10 分",rail:"de"},
- {d:"12/23",a:"MUC",b:"NSW",m:"bus",mode:"旅行團遊覽車",dur:"單程約 2 小時",note:"當天來回慕尼黑。"},
- {d:"12/24",a:"MUC",b:"LUZ",m:"train",mode:"ECE → IR（蘇黎世轉車）",dur:"約 4 小時 20 分",rail:"ch"},
+ {d:"12/20",a:"FRA",b:"NUE",m:"train",mode:"區域火車（Würzburg 轉車）・月票",dur:"約 3.5–4 小時",rail:"de"},
+ {d:"12/22",a:"NUE",b:"MUC",m:"train",mode:"RE・月票",dur:"約 1 小時 40 分",rail:"de"},
+ {d:"12/23",a:"MUC",b:"NSW",m:"bus",mode:"Klook 旅行團遊覽車",dur:"單程約 2 小時",bk:"08:10 ZOB 出發，18:30 回",note:"當天來回慕尼黑。"},
+ {d:"12/24",a:"MUC",b:"LUZ",m:"train",mode:"ECE 196 → IR 2869（蘇黎世轉車）",dur:"4 小時 33 分",bk:"08:52 → 13:25",rail:"ch"},
  {d:"12/25",a:"LUZ",b:"RIG",m:"mtn",mode:"遊湖船 → 齒軌火車",dur:"約 1 小時 35 分",note:"下山走 Arth-Goldau 回琉森約 1 小時 15 分。",rail:"ch",from:"Luzern Bahnhofquai"},
  {d:"12/26",a:"LUZ",b:"INT",m:"train",mode:"Luzern–Interlaken Express",dur:"約 1 小時 50 分",rail:"ch"},
  {d:"12/26",a:"INT",b:"JFJ",m:"mtn",mode:"火車 → 艾格快線 → 齒軌火車",dur:"單程約 1 小時 30 分",note:"當天來回茵特拉根。",rail:"ch"},
  {d:"12/26",a:"INT",b:"BRN",m:"train",mode:"IC",dur:"約 55 分",note:"下山後拿行李，晚上住伯恩。",rail:"ch"},
  {d:"12/27",a:"BRN",b:"ZER",m:"train",mode:"IC → Visp 轉 MGB",dur:"約 2 小時 10 分",note:"當天來回伯恩。",rail:"ch",bend:.06},
  {d:"12/28",a:"BRN",b:"COL",m:"train",mode:"IC → Basel 轉 TER",dur:"約 2 小時",rail:"ch"},
- {d:"12/28",a:"COL",b:"STR",m:"train",mode:"TER（可選）",dur:"約 33 分",note:"當天來回科爾馬。",rail:"fr"},
- {d:"12/29",a:"COL",b:"DIS",m:"train",mode:"TER → TGV（史特拉斯堡轉車）",dur:"約 3 小時 36 分",rail:"fr",bend:-.12},
+ {d:"12/29",a:"COL",b:"STR",m:"train",mode:"TER",dur:"約 33 分",rail:"fr"},
+ {d:"12/29",a:"STR",b:"DIS",m:"bus",mode:"長途巴士直達",dur:"5 小時 20 分",bk:"15:25 → 20:45"},
  {d:"12/31",a:"DIS",b:"PAR",m:"train",mode:"RER A → 地鐵 3 號線",dur:"約 1 小時 20 分",from:"B&B Hotel Marne-la-Vallée Val d'Europe, 77700 Serris",to:"Hotel Chevallier, 67 Rue Louis Rouquier, 92300 Levallois-Perret"},
  {d:"1/3",a:"PAR",b:"FRA",m:"air",mode:"飛機 07:30 → 08:50",dur:"約 1 小時 20 分",note:"小傑 11:00 在法蘭克福轉機回台北（1/4 06:20 抵達）。",from:"Paris Charles de Gaulle Airport",to:"Frankfurt Airport",bend:.22}
 ];
@@ -606,13 +617,13 @@ function drawLeg(){
   const l=LEGS[selLeg],A=CITY[l.a],B=CITY[l.b];
   $("mapInfo").innerHTML=`<b>${selLeg+1}</b>${l.d}・${A.n} → ${B.n}・${esc(l.mode)}・${esc(l.dur)}`;
   $("legCard").innerHTML=`<div class="row"><span class="dep">${selLeg+1}・${l.d}</span><span class="dur">車程<b>${esc(l.dur)}</b></span></div>
-   <h3>${A.n} → ${B.n}</h3><div class="route"><span class="line">${esc(l.mode)}</span></div>
+   <h3>${A.n} → ${B.n}</h3><div class="route"><span class="line">${esc(l.mode)}</span></div>${l.bk?`<div class="bkc">🎫 已訂票・${esc(l.bk)}</div>`:""}
    <div class="btns"><a class="btn" target="_blank" rel="noopener" href="${gm(l.from||A.st,l.to||B.st,l.m==="air"?"":"transit")}">導航</a></div>`;
   [...$("legList").querySelectorAll("button")].forEach((b,i)=>b.setAttribute("aria-pressed",i===selLeg?"true":"false"));
 }
 function pickLeg(i){selLeg=i;drawMap();drawLeg()}
 $("legList").innerHTML=LEGS.map((l,i)=>`<li><button type="button" id="leg-${i}" aria-pressed="false"><span class="num" style="background:${MCOL[l.m]}">${i+1}</span>
-  <span class="mid"><b>${CITY[l.a].n} → ${CITY[l.b].n}</b><span>${l.d}</span></span><span class="dd">${esc(l.dur.replace("約 ","").replace("單程約 ","單程 "))}</span></button></li>`).join("");
+  <span class="mid"><b>${CITY[l.a].n} → ${CITY[l.b].n}</b><span>${l.d}${l.bk?"・🎫 已訂 "+esc(l.bk):""}</span></span><span class="dd">${esc(l.dur.replace("約 ","").replace("單程約 ","單程 "))}</span></button></li>`).join("");
 $("legList").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pickLeg(+b.id.slice(4))});
 $("hotelList").innerHTML=HOTELS.map((o,i)=>`<div class="hcard" id="hotel-${i}"><span class="lbl">${esc(o.h.nights)}・${CITY[o.c].n}</span><h3>${esc(o.h.name)}</h3>
   <ul>${o.links.map(k=>`<li><a target="_blank" rel="noopener" href="${gm(o.h.q,k.q,k.w?"walking":k.drive?"driving":"transit")}"><span>→ ${esc(k.to)}</span><span class="t">${k.w?"步行 ":""}${esc(k.t.replace("約 ",""))}</span></a></li>`).join("")}</ul></div>`).join("")
